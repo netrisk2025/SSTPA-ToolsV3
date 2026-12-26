@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SSTPA-INF-CREF-1.0",
+  "type": "object",
+  "required": [
+    "schema",
+    "nodes",
+    "relationships"
+  ],
+  "properties": {
+    "schema": {
+      "const": "SSTPA-INF-CREF-1.0"
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "properties"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label": {
+            "enum": [
+              "CREF",
+              "CREF_StrategicDesignPrinciple",
+              "CREF_StructuralDesignPrinciple",
+              "CREF_Technique",
+              "CREF_Approach"
+            ]
+          },
+          "properties": {
+            "type": "object",
+            "required": [
+              "FrameworkVersion",
+              "FrameworkDomain",
+              "ExternalID",
+              "ExternalType",
+              "Name",
+              "LongDescription",
+              "SourceURI",
+              "ImportedAt",
+              "LastUpdated",
+              "RawData",
+              "FrameworkName",
+              "ShortDescription",
+              "IsDeprecated",
+              "IsRevoked",
+              "_ReadOnly"
+            ],
+            "properties": {
+              "FrameworkVersion": {
+                "type": "string",
+                "minLength": 1
+              },
+              "FrameworkDomain": {
+                "type": "string",
+                "minLength": 1
+              },
+              "ExternalID": {
+                "type": "string",
+                "minLength": 1
+              },
+              "ExternalType": {
+                "type": "string",
+                "minLength": 1
+              },
+              "Name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "LongDescription": {
+                "type": "string",
+                "minLength": 1
+              },
+              "SourceURI": {
+                "type": "string",
+                "minLength": 1
+              },
+              "ImportedAt": {
+                "type": "string",
+                "minLength": 1
+              },
+              "LastUpdated": {
+                "type": "string",
+                "minLength": 1
+              },
+              "RawData": {
+                "type": "string",
+                "minLength": 1
+              },
+              "FrameworkName": {
+                "const": "CREF"
+              },
+              "ShortDescription": {
+                "type": "string",
+                "maxLength": 500
+              },
+              "IsDeprecated": {
+                "const": false
+              },
+              "IsRevoked": {
+                "const": false
+              },
+              "_ReadOnly": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "sourceId",
+          "targetId",
+          "type",
+          "properties"
+        ],
+        "properties": {
+          "sourceId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "targetId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]*$"
+          },
+          "properties": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}

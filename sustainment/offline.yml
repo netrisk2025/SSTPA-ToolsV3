@@ -1,0 +1,5 @@
+sources:
+  - path: seed/reference-seed.json
+    format: graph
+    version: 2026-07-04-v1
+    license: See the individual source credits in the release note

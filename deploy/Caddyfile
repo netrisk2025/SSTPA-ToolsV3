@@ -1,0 +1,21 @@
+http:// {
+	redir https://{$SSTPA_HOST:localhost}{uri} permanent
+}
+
+https://{$SSTPA_HOST:localhost} {
+	tls internal
+	encode zstd gzip
+	@api path /api /api/*
+	handle @api {
+		reverse_proxy backend:8080
+	}
+	redir /grafana /grafana/
+	handle /grafana/* {
+		reverse_proxy grafana:3000
+	}
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+}

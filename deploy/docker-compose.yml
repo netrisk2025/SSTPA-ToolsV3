@@ -1,0 +1,91 @@
+name: sstpa-v3
+services:
+  caddy:
+    image: sstpa-caddy:latest
+    build: {context: .., dockerfile: deploy/Dockerfile.frontend}
+    depends_on: [backend]
+    networks: [edge, backend]
+    ports: ["80:80", "443:443"]
+    environment:
+      SSTPA_HOST: ${SSTPA_HOST:-localhost}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+  backend:
+    image: my-backend:latest
+    build: {context: .., dockerfile: deploy/Dockerfile.backend}
+    depends_on:
+      neo4j: {condition: service_healthy}
+      otel-collector: {condition: service_started}
+    networks: [backend]
+    expose: ["8080"]
+    environment:
+      PORT: "8080"
+      STORE_DRIVER: neo4j
+      NEO4J_URI: bolt://neo4j:7687
+      NEO4J_USER: neo4j
+      NEO4J_PASSWORD: ${NEO4J_PASSWORD:?Set NEO4J_PASSWORD}
+      FIRESAT_SEED_PATH: /data/firesat-seed.json
+      REFERENCE_SEED_PATH: /data/reference-seed.json
+      AUTO_BOOTSTRAP_ADMIN: "false"
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
+      OTEL_EXPORTER_OTLP_PROTOCOL: grpc
+      OTEL_SERVICE_NAME: sstpa-backend
+  neo4j:
+    image: ${NEO4J_IMAGE:-neo4j:community}
+    networks: [backend]
+    expose: ["7687"]
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:?Set NEO4J_PASSWORD}
+      NEO4J_server_bolt_listen__address: 0.0.0.0:7687
+      NEO4J_server_http_enabled: "false"
+    volumes: [neo4j-data:/data]
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p \"$${NEO4J_AUTH#*/}\" 'CYPHER 25 RETURN 1' >/dev/null"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 30s
+  otel-collector:
+    image: otel/opentelemetry-collector:latest
+    networks: [backend]
+    expose: ["4317", "4318", "8888"]
+    command: ["--config=/etc/otelcol/config.yaml"]
+    volumes: ["./otel-collector.yaml:/etc/otelcol/config.yaml:ro"]
+  prometheus:
+    image: prom/prometheus:latest
+    networks: [backend]
+    expose: ["9090"]
+    volumes: ["./prometheus.yml:/etc/prometheus/prometheus.yml:ro", "prometheus-data:/prometheus"]
+  tempo:
+    image: grafana/tempo:2.9.3
+    networks: [backend]
+    expose: ["3200", "4317"]
+    command: ["-config.file=/etc/tempo.yaml"]
+    volumes: ["./tempo.yaml:/etc/tempo.yaml:ro", "tempo-data:/var/tempo"]
+  grafana:
+    image: grafana/grafana:latest
+    networks: [backend]
+    expose: ["3000"]
+    environment:
+      GF_SERVER_ROOT_URL: https://${SSTPA_HOST:-localhost}/grafana/
+      GF_SERVER_SERVE_FROM_SUB_PATH: "true"
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?Set GRAFANA_PASSWORD}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_PLUGINS_PUBLIC_KEY_RETRIEVAL_DISABLED: "true"
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+    volumes: ["./grafana/provisioning:/etc/grafana/provisioning:ro", "grafana-data:/var/lib/grafana"]
+networks:
+  edge: {}
+  backend: {internal: true}
+volumes:
+  caddy-data:
+  caddy-config:
+  neo4j-data:
+  prometheus-data:
+  tempo-data:
+  grafana-data:

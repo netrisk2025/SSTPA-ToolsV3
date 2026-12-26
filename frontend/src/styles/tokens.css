@@ -1,0 +1,546 @@
+/* SSTPA Tools V3 design tokens.
+ * Light is the default. Dark applies when the system prefers it, unless
+ * data-theme="light" is set on the root; data-theme="dark" forces it. The two
+ * dark blocks below must stay identical. */
+
+:root {
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, monospace;
+
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-md: 13px;
+  --text-lg: 15px;
+  --text-xl: 20px;
+  --leading-tight: 1.25;
+  --leading-normal: 1.45;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+
+  --control-sm: 24px;
+  --control-md: 28px;
+  --control-lg: 36px;
+
+  --topbar-height: 48px;
+  --tabbar-height: 36px;
+  --toolbar-height: 44px;
+  --sidebar-width: 236px;
+  --sidebar-width-collapsed: 52px;
+  --drawer-width: 380px;
+
+  --motion-fast: 120ms;
+  --motion-base: 180ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  --z-drawer: 20;
+  --z-menu: 60;
+  --z-toast: 80;
+}
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg-window: #f5f5f7;
+  --bg-sidebar: #efeff2;
+  --bg-toolbar: #fafafb;
+  --bg-surface: #ffffff;
+  --bg-raised: #ffffff;
+  --bg-inset: #f7f7f9;
+  --bg-hover: rgba(0, 0, 0, 0.045);
+  --bg-active: rgba(0, 0, 0, 0.08);
+  --bg-scrim: rgba(0, 0, 0, 0.28);
+
+  /* Inks */
+  --ink-primary: #1d1d1f;
+  --ink-secondary: #55555c;
+  --ink-tertiary: #6c6c74;
+  --ink-disabled: #a6a6ad;
+  --ink-on-accent: #ffffff;
+
+  /* Hairlines */
+  --hairline: rgba(0, 0, 0, 0.1);
+  --hairline-strong: rgba(0, 0, 0, 0.18);
+
+  /* Cobalt accent. fill carries white text; ink is accent-coloured text. */
+  --accent: #3448d8;
+  --accent-fill: #3448d8;
+  --accent-fill-hover: #2b3cbd;
+  --accent-ink: #3448d8;
+  --accent-soft: rgba(52, 72, 216, 0.09);
+  --focus-ring: rgba(52, 72, 216, 0.45);
+
+  /* Status */
+  --status-error: #b8261b;
+  --status-error-fill: #c4291c;
+  --status-error-soft: rgba(196, 41, 28, 0.08);
+  --status-warning: #865000;
+  --status-warning-soft: rgba(178, 107, 0, 0.1);
+  --status-success: #1a7038;
+  --status-success-soft: rgba(27, 127, 59, 0.09);
+  --status-info: #285f8f;
+  --status-info-soft: rgba(40, 95, 143, 0.09);
+
+  /* Trace and residual-vulnerability status */
+  --trace-current: var(--status-success);
+  --trace-superseded: var(--ink-tertiary);
+  --trace-invalidated: var(--status-error);
+  --rv-open: var(--status-error);
+  --rv-allowed: var(--status-warning);
+  --rv-blocked: var(--status-success);
+  --rv-derived: var(--status-info);
+
+  /* SysML v2 element families */
+  --sysml-structure: #43586f;
+  --sysml-port: #256580;
+  --sysml-connection: #4d5f66;
+  --sysml-behavior: #1f6b62;
+  --sysml-state: #50642a;
+  --sysml-requirement: #7d5410;
+  --sysml-usecase: #2f55a8;
+  --sysml-environment: #4b6650;
+  --sysml-package: #5c5c63;
+  --sysml-view: #5c5c63;
+
+  /* KerML 1.0 element families */
+  --kerml-asset: #735b00;
+  --kerml-loss: #96401c;
+  --kerml-hazard: #8b4a14;
+  --kerml-attack: #a92a20;
+  --kerml-countermeasure: #1f6d3c;
+  --kerml-control: #356853;
+  --kerml-regime: #5c5c63;
+  --kerml-stpa: #2d6470;
+
+  /* GSN v3 symbols */
+  --gsn-goal: #2f55a8;
+  --gsn-strategy: #1f6b62;
+  --gsn-solution: #1f6d3c;
+  --gsn-context: #5c5c63;
+  --gsn-assumption: #7d5410;
+  --gsn-justification: #256580;
+
+  /* Per-label accents, addressed by SysMLNotationMeta.accentToken */
+  --node-project: var(--sysml-package);
+  --node-sandbox: var(--sysml-package);
+  --node-system: var(--sysml-structure);
+  --node-environment: var(--sysml-environment);
+  --node-connection: var(--sysml-connection);
+  --node-interface: var(--sysml-port);
+  --node-system-function: var(--sysml-behavior);
+  --node-component: var(--sysml-structure);
+  --node-state: var(--sysml-state);
+  --node-purpose: var(--sysml-requirement);
+  --node-use-case: var(--sysml-usecase);
+  --node-constraint: var(--sysml-requirement);
+  --node-requirement: var(--sysml-requirement);
+  --node-validation: var(--sysml-requirement);
+  --node-verification: var(--sysml-requirement);
+  --node-perspective: var(--sysml-view);
+  --node-functional-flow: var(--sysml-view);
+  --node-control-structure: var(--kerml-stpa);
+  --node-security: var(--sysml-package);
+  --node-control-algorithm: var(--kerml-stpa);
+  --node-process-model: var(--kerml-stpa);
+  --node-control-action: var(--kerml-stpa);
+  --node-feedback: var(--kerml-stpa);
+  --node-controlled-process: var(--kerml-stpa);
+  --node-asset: var(--kerml-asset);
+  --node-derived-asset: var(--kerml-asset);
+  --node-regime: var(--kerml-regime);
+  --node-hazard: var(--kerml-hazard);
+  --node-loss: var(--kerml-loss);
+  --node-attack: var(--kerml-attack);
+  --node-countermeasure: var(--kerml-countermeasure);
+  --node-security-control: var(--kerml-control);
+  --node-gsn-goal: var(--gsn-goal);
+  --node-gsn-strategy: var(--gsn-strategy);
+  --node-gsn-context: var(--gsn-context);
+  --node-gsn-assumption: var(--gsn-assumption);
+  --node-gsn-justification: var(--gsn-justification);
+  --node-gsn-solution: var(--gsn-solution);
+  --node-controls-baseline: var(--kerml-control);
+
+  /* Diagram canvas */
+  --diagram-canvas: #fbfbfc;
+  --diagram-grid: rgba(0, 0, 0, 0.09);
+  --diagram-box: #ffffff;
+  --diagram-font: #1d1d1f;
+  --diagram-font-muted: #5c5c63;
+  --diagram-border: #8a8a92;
+  --diagram-divider: rgba(0, 0, 0, 0.16);
+  --diagram-edge: #5f5f67;
+  --diagram-frame: #a6a6ad;
+  --diagram-fold: #7a7a82;
+  --diagram-shadow: rgba(0, 0, 0, 0.12);
+  --transition-functional: var(--diagram-edge);
+  --transition-countermeasure: var(--kerml-countermeasure);
+  --transition-both: var(--accent);
+
+  /* Textual notation */
+  --code-ink: #1d1d1f;
+  --code-keyword: #3448d8;
+  --code-metadata: #1f6b62;
+  --code-string: #a3331f;
+  --code-name: #1d1d1f;
+  --code-shortname: #7d5410;
+  --code-number: #1f6d3c;
+  --code-comment: #6c6c74;
+  --code-operator: #55555c;
+  --code-line-active: rgba(52, 72, 216, 0.06);
+
+  /* Elevation */
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-2: 0 4px 14px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(0, 0, 0, 0.06);
+  --shadow-3: 0 18px 48px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(0, 0, 0, 0.07);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    /* Surfaces */
+    --bg-window: #1c1c1e;
+    --bg-sidebar: #222225;
+    --bg-toolbar: #262629;
+    --bg-surface: #28282b;
+    --bg-raised: #313135;
+    --bg-inset: #202023;
+    --bg-hover: rgba(255, 255, 255, 0.06);
+    --bg-active: rgba(255, 255, 255, 0.1);
+    --bg-scrim: rgba(0, 0, 0, 0.5);
+
+    /* Inks */
+    --ink-primary: #f2f2f5;
+    --ink-secondary: #b6b6be;
+    --ink-tertiary: #9a9aa3;
+    --ink-disabled: #66666e;
+    --ink-on-accent: #ffffff;
+
+    /* Hairlines */
+    --hairline: rgba(255, 255, 255, 0.1);
+    --hairline-strong: rgba(255, 255, 255, 0.2);
+
+    /* Cobalt accent. fill carries white text; ink is accent-coloured text. */
+    --accent: #5b72ff;
+    --accent-fill: #4f64f2;
+    --accent-fill-hover: #4557df;
+    --accent-ink: #97a5ff;
+    --accent-soft: rgba(91, 114, 255, 0.18);
+    --focus-ring: rgba(120, 139, 255, 0.65);
+
+    /* Status */
+    --status-error: #ff8278;
+    --status-error-fill: #c9382c;
+    --status-error-soft: rgba(255, 110, 98, 0.14);
+    --status-warning: #eeb154;
+    --status-warning-soft: rgba(238, 177, 84, 0.14);
+    --status-success: #6ecb8b;
+    --status-success-soft: rgba(110, 203, 139, 0.14);
+    --status-info: #86b9e6;
+    --status-info-soft: rgba(134, 185, 230, 0.14);
+
+    /* Trace and residual-vulnerability status */
+    --trace-current: var(--status-success);
+    --trace-superseded: var(--ink-tertiary);
+    --trace-invalidated: var(--status-error);
+    --rv-open: var(--status-error);
+    --rv-allowed: var(--status-warning);
+    --rv-blocked: var(--status-success);
+    --rv-derived: var(--status-info);
+
+    /* SysML v2 element families */
+    --sysml-structure: #a3b7cc;
+    --sysml-port: #7fbdd6;
+    --sysml-connection: #a4b6bd;
+    --sysml-behavior: #77c2b7;
+    --sysml-state: #b0c582;
+    --sysml-requirement: #dcb271;
+    --sysml-usecase: #94b2ee;
+    --sysml-environment: #a2bfa7;
+    --sysml-package: #b6b6be;
+    --sysml-view: #b6b6be;
+
+    /* KerML 1.0 element families */
+    --kerml-asset: #d8c063;
+    --kerml-loss: #eb9f7d;
+    --kerml-hazard: #e3aa74;
+    --kerml-attack: #f5938a;
+    --kerml-countermeasure: #7ecb98;
+    --kerml-control: #8fc3ad;
+    --kerml-regime: #b6b6be;
+    --kerml-stpa: #86bfca;
+
+    /* GSN v3 symbols */
+    --gsn-goal: #94b2ee;
+    --gsn-strategy: #77c2b7;
+    --gsn-solution: #7ecb98;
+    --gsn-context: #b6b6be;
+    --gsn-assumption: #dcb271;
+    --gsn-justification: #7fbdd6;
+
+    /* Per-label accents, addressed by SysMLNotationMeta.accentToken */
+    --node-project: var(--sysml-package);
+    --node-sandbox: var(--sysml-package);
+    --node-system: var(--sysml-structure);
+    --node-environment: var(--sysml-environment);
+    --node-connection: var(--sysml-connection);
+    --node-interface: var(--sysml-port);
+    --node-system-function: var(--sysml-behavior);
+    --node-component: var(--sysml-structure);
+    --node-state: var(--sysml-state);
+    --node-purpose: var(--sysml-requirement);
+    --node-use-case: var(--sysml-usecase);
+    --node-constraint: var(--sysml-requirement);
+    --node-requirement: var(--sysml-requirement);
+    --node-validation: var(--sysml-requirement);
+    --node-verification: var(--sysml-requirement);
+    --node-perspective: var(--sysml-view);
+    --node-functional-flow: var(--sysml-view);
+    --node-control-structure: var(--kerml-stpa);
+    --node-security: var(--sysml-package);
+    --node-control-algorithm: var(--kerml-stpa);
+    --node-process-model: var(--kerml-stpa);
+    --node-control-action: var(--kerml-stpa);
+    --node-feedback: var(--kerml-stpa);
+    --node-controlled-process: var(--kerml-stpa);
+    --node-asset: var(--kerml-asset);
+    --node-derived-asset: var(--kerml-asset);
+    --node-regime: var(--kerml-regime);
+    --node-hazard: var(--kerml-hazard);
+    --node-loss: var(--kerml-loss);
+    --node-attack: var(--kerml-attack);
+    --node-countermeasure: var(--kerml-countermeasure);
+    --node-security-control: var(--kerml-control);
+    --node-gsn-goal: var(--gsn-goal);
+    --node-gsn-strategy: var(--gsn-strategy);
+    --node-gsn-context: var(--gsn-context);
+    --node-gsn-assumption: var(--gsn-assumption);
+    --node-gsn-justification: var(--gsn-justification);
+    --node-gsn-solution: var(--gsn-solution);
+    --node-controls-baseline: var(--kerml-control);
+
+    /* Diagram canvas */
+    --diagram-canvas: #1f1f22;
+    --diagram-grid: rgba(255, 255, 255, 0.08);
+    --diagram-box: #29292d;
+    --diagram-font: #f2f2f5;
+    --diagram-font-muted: #b0b0b8;
+    --diagram-border: #83838c;
+    --diagram-divider: rgba(255, 255, 255, 0.18);
+    --diagram-edge: #a2a2ab;
+    --diagram-frame: #6c6c75;
+    --diagram-fold: #94949d;
+    --diagram-shadow: rgba(0, 0, 0, 0.5);
+    --transition-functional: var(--diagram-edge);
+    --transition-countermeasure: var(--kerml-countermeasure);
+    --transition-both: var(--accent);
+
+    /* Textual notation */
+    --code-ink: #ececf0;
+    --code-keyword: #97a5ff;
+    --code-metadata: #77c2b7;
+    --code-string: #f0a08f;
+    --code-name: #ececf0;
+    --code-shortname: #dcb271;
+    --code-number: #7ecb98;
+    --code-comment: #9a9aa3;
+    --code-operator: #b6b6be;
+    --code-line-active: rgba(120, 139, 255, 0.12);
+
+    /* Elevation */
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-2: 0 6px 18px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.1);
+    --shadow-3: 0 20px 56px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.12);
+  }
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg-window: #1c1c1e;
+  --bg-sidebar: #222225;
+  --bg-toolbar: #262629;
+  --bg-surface: #28282b;
+  --bg-raised: #313135;
+  --bg-inset: #202023;
+  --bg-hover: rgba(255, 255, 255, 0.06);
+  --bg-active: rgba(255, 255, 255, 0.1);
+  --bg-scrim: rgba(0, 0, 0, 0.5);
+
+  /* Inks */
+  --ink-primary: #f2f2f5;
+  --ink-secondary: #b6b6be;
+  --ink-tertiary: #9a9aa3;
+  --ink-disabled: #66666e;
+  --ink-on-accent: #ffffff;
+
+  /* Hairlines */
+  --hairline: rgba(255, 255, 255, 0.1);
+  --hairline-strong: rgba(255, 255, 255, 0.2);
+
+  /* Cobalt accent. fill carries white text; ink is accent-coloured text. */
+  --accent: #5b72ff;
+  --accent-fill: #4f64f2;
+  --accent-fill-hover: #4557df;
+  --accent-ink: #97a5ff;
+  --accent-soft: rgba(91, 114, 255, 0.18);
+  --focus-ring: rgba(120, 139, 255, 0.65);
+
+  /* Status */
+  --status-error: #ff8278;
+  --status-error-fill: #c9382c;
+  --status-error-soft: rgba(255, 110, 98, 0.14);
+  --status-warning: #eeb154;
+  --status-warning-soft: rgba(238, 177, 84, 0.14);
+  --status-success: #6ecb8b;
+  --status-success-soft: rgba(110, 203, 139, 0.14);
+  --status-info: #86b9e6;
+  --status-info-soft: rgba(134, 185, 230, 0.14);
+
+  /* Trace and residual-vulnerability status */
+  --trace-current: var(--status-success);
+  --trace-superseded: var(--ink-tertiary);
+  --trace-invalidated: var(--status-error);
+  --rv-open: var(--status-error);
+  --rv-allowed: var(--status-warning);
+  --rv-blocked: var(--status-success);
+  --rv-derived: var(--status-info);
+
+  /* SysML v2 element families */
+  --sysml-structure: #a3b7cc;
+  --sysml-port: #7fbdd6;
+  --sysml-connection: #a4b6bd;
+  --sysml-behavior: #77c2b7;
+  --sysml-state: #b0c582;
+  --sysml-requirement: #dcb271;
+  --sysml-usecase: #94b2ee;
+  --sysml-environment: #a2bfa7;
+  --sysml-package: #b6b6be;
+  --sysml-view: #b6b6be;
+
+  /* KerML 1.0 element families */
+  --kerml-asset: #d8c063;
+  --kerml-loss: #eb9f7d;
+  --kerml-hazard: #e3aa74;
+  --kerml-attack: #f5938a;
+  --kerml-countermeasure: #7ecb98;
+  --kerml-control: #8fc3ad;
+  --kerml-regime: #b6b6be;
+  --kerml-stpa: #86bfca;
+
+  /* GSN v3 symbols */
+  --gsn-goal: #94b2ee;
+  --gsn-strategy: #77c2b7;
+  --gsn-solution: #7ecb98;
+  --gsn-context: #b6b6be;
+  --gsn-assumption: #dcb271;
+  --gsn-justification: #7fbdd6;
+
+  /* Per-label accents, addressed by SysMLNotationMeta.accentToken */
+  --node-project: var(--sysml-package);
+  --node-sandbox: var(--sysml-package);
+  --node-system: var(--sysml-structure);
+  --node-environment: var(--sysml-environment);
+  --node-connection: var(--sysml-connection);
+  --node-interface: var(--sysml-port);
+  --node-system-function: var(--sysml-behavior);
+  --node-component: var(--sysml-structure);
+  --node-state: var(--sysml-state);
+  --node-purpose: var(--sysml-requirement);
+  --node-use-case: var(--sysml-usecase);
+  --node-constraint: var(--sysml-requirement);
+  --node-requirement: var(--sysml-requirement);
+  --node-validation: var(--sysml-requirement);
+  --node-verification: var(--sysml-requirement);
+  --node-perspective: var(--sysml-view);
+  --node-functional-flow: var(--sysml-view);
+  --node-control-structure: var(--kerml-stpa);
+  --node-security: var(--sysml-package);
+  --node-control-algorithm: var(--kerml-stpa);
+  --node-process-model: var(--kerml-stpa);
+  --node-control-action: var(--kerml-stpa);
+  --node-feedback: var(--kerml-stpa);
+  --node-controlled-process: var(--kerml-stpa);
+  --node-asset: var(--kerml-asset);
+  --node-derived-asset: var(--kerml-asset);
+  --node-regime: var(--kerml-regime);
+  --node-hazard: var(--kerml-hazard);
+  --node-loss: var(--kerml-loss);
+  --node-attack: var(--kerml-attack);
+  --node-countermeasure: var(--kerml-countermeasure);
+  --node-security-control: var(--kerml-control);
+  --node-gsn-goal: var(--gsn-goal);
+  --node-gsn-strategy: var(--gsn-strategy);
+  --node-gsn-context: var(--gsn-context);
+  --node-gsn-assumption: var(--gsn-assumption);
+  --node-gsn-justification: var(--gsn-justification);
+  --node-gsn-solution: var(--gsn-solution);
+  --node-controls-baseline: var(--kerml-control);
+
+  /* Diagram canvas */
+  --diagram-canvas: #1f1f22;
+  --diagram-grid: rgba(255, 255, 255, 0.08);
+  --diagram-box: #29292d;
+  --diagram-font: #f2f2f5;
+  --diagram-font-muted: #b0b0b8;
+  --diagram-border: #83838c;
+  --diagram-divider: rgba(255, 255, 255, 0.18);
+  --diagram-edge: #a2a2ab;
+  --diagram-frame: #6c6c75;
+  --diagram-fold: #94949d;
+  --diagram-shadow: rgba(0, 0, 0, 0.5);
+  --transition-functional: var(--diagram-edge);
+  --transition-countermeasure: var(--kerml-countermeasure);
+  --transition-both: var(--accent);
+
+  /* Textual notation */
+  --code-ink: #ececf0;
+  --code-keyword: #97a5ff;
+  --code-metadata: #77c2b7;
+  --code-string: #f0a08f;
+  --code-name: #ececf0;
+  --code-shortname: #dcb271;
+  --code-number: #7ecb98;
+  --code-comment: #9a9aa3;
+  --code-operator: #b6b6be;
+  --code-line-active: rgba(120, 139, 255, 0.12);
+
+  /* Elevation */
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-2: 0 6px 18px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.1);
+  --shadow-3: 0 20px 56px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --hairline: var(--ink-tertiary);
+    --hairline-strong: var(--ink-secondary);
+    --diagram-border: var(--ink-primary);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-base: 0ms;
+  }
+}

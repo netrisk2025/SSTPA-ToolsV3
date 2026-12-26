@@ -1,0 +1,252 @@
+/* nv-*: panes, lists and forms shared by the Explore & Spec tools. */
+
+.nv-split {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.nv-stage {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.nv-stage > .ui-table-wrap {
+  border-top: 1px solid var(--hairline);
+}
+.nv-stage > .nv-table-dock {
+  flex: 0 0 220px;
+}
+
+.nv-pane {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 264px;
+  min-height: 0;
+  border-right: 1px solid var(--hairline-strong);
+  background: var(--bg-inset);
+}
+.nv-pane-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 4px 8px 4px 14px;
+}
+.nv-pane-head h2 {
+  font-size: var(--text-md);
+}
+.nv-pane-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 10px 10px;
+  border-bottom: 1px solid var(--hairline);
+}
+.nv-pane-body {
+  flex: 1;
+  min-height: 0;
+  padding: 6px;
+  overflow-y: auto;
+}
+
+.nv-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nv-item {
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-sm);
+}
+.nv-item:hover {
+  background: var(--bg-hover);
+}
+.nv-item-selected,
+.nv-item-selected:hover {
+  background: var(--accent-soft);
+}
+.nv-item > button:first-child {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  min-width: 0;
+  padding: 5px 8px;
+  text-align: left;
+}
+.nv-hid {
+  color: var(--ink-tertiary);
+  font-size: var(--text-xs);
+}
+.nv-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.nv-item-note {
+  flex-basis: 100%;
+  color: var(--ink-tertiary);
+  font-size: var(--text-xs);
+}
+
+.nv-section {
+  padding: 10px 0;
+  border-top: 1px solid var(--hairline);
+}
+.nv-section > header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+}
+.nv-section h3 {
+  font-size: var(--text-sm);
+}
+.nv-section > .ui-field,
+.nv-section > .ui-button {
+  margin-top: 6px;
+}
+
+.nv-node {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-bottom: 12px;
+}
+.nv-node h2 {
+  font-size: var(--text-lg);
+  overflow-wrap: anywhere;
+}
+.nv-node > .ui-badge {
+  align-self: flex-start;
+}
+.nv-stereotype {
+  color: var(--ink-secondary);
+  font-size: var(--text-xs);
+}
+.nv-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.nv-row > .ui-field {
+  flex: 1;
+  min-width: 0;
+}
+.nv-row > .ui-selectable {
+  overflow-wrap: anywhere;
+}
+
+.nv-fields,
+.nv-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.nv-fields {
+  padding-bottom: 12px;
+}
+.nv-fields .drawer-field:not(.drawer-field-inline) {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.nv-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+.nv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.nv-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+.nv-status > .ui-field {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+.nv-status > .ui-field > .ui-label {
+  white-space: nowrap;
+}
+.nv-status .ui-select {
+  max-width: 240px;
+}
+
+.nv-legend {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px 12px;
+  max-width: calc(100% - 24px);
+  margin: 0;
+  padding: 5px 10px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  background: var(--bg-raised);
+  color: var(--ink-secondary);
+  font-size: var(--text-xs);
+  list-style: none;
+  pointer-events: none;
+}
+.nv-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.nv-group {
+  padding: 10px 8px 4px;
+  color: var(--ink-tertiary);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+}
+.nv-rule {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 7px 0;
+  border-top: 1px solid var(--hairline);
+}
+.nv-rule > .ui-badge {
+  flex: none;
+}
+.nv-page {
+  flex: 1;
+  min-height: 0;
+  padding: 16px 20px;
+  overflow-y: auto;
+}
+.nv-page h2 {
+  margin-bottom: 8px;
+  font-size: var(--text-lg);
+}
+
+.nv-page .ui-table td {
+  vertical-align: middle;
+}
+.nv-page .ui-table td > .ui-button {
+  margin-left: -10px;
+  color: inherit;
+}

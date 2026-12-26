@@ -1,0 +1,10 @@
+FROM node:24-alpine AS build
+WORKDIR /src
+COPY frontend/package*.json ./
+RUN if [ -f package-lock.json ]; then npm ci; else npm install; fi
+COPY frontend/ ./
+RUN npm run build
+
+FROM caddy:latest
+COPY --from=build /src/dist/ /srv/
+COPY deploy/Caddyfile /etc/caddy/Caddyfile

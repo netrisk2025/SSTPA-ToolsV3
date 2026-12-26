@@ -1,0 +1,12 @@
+FROM golang:alpine AS build
+WORKDIR /src/backend
+COPY backend/ ./
+RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /sstpa ./cmd/sstpa-backend
+
+FROM scratch
+COPY --from=build /sstpa /sstpa
+COPY --from=build /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
+COPY example-data/firesat/firesat-seed.json sustainment/seed/reference-seed.json /data/
+USER 65532:65532
+EXPOSE 8080
+ENTRYPOINT ["/sstpa"]

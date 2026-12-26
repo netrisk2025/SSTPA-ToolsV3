@@ -1,0 +1,45 @@
+.gk-colors {
+  display: grid;
+  grid-template-columns: minmax(130px, 1fr) repeat(4, 76px) auto;
+  align-items: center;
+  gap: 8px 10px;
+}
+.gk-colors > .ui-label {
+  color: var(--ink-tertiary);
+}
+.gk-colors input[type="color"] {
+  width: 44px;
+  height: 24px;
+  padding: 1px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-xs);
+  background: none;
+}
+.gk-colors input[data-default="true"] {
+  opacity: 0.45;
+}
+.gk-path {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 4px;
+}
+.gk-path button {
+  padding: 1px 5px;
+  border-radius: var(--radius-xs);
+  background: var(--bg-inset);
+}
+.gk-path button:hover {
+  background: var(--bg-hover);
+}
+.gk-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 0;
+}
+.gk-row > :nth-child(2) {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

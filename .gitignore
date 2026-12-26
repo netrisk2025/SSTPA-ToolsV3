@@ -1,0 +1,42 @@
+# OS & editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Dependencies & build outputs
+node_modules/
+dist/
+build/
+target/
+out/
+*.log
+*.tsbuildinfo
+
+# Go
+backend/bin/
+*.test
+coverage.out
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Env & secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Packaging & local runtime artifacts
+installer/out/
+sustainment/work/
+sustainment/cache/
+deploy/data/
+tmp/

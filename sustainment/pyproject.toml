@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sstpa-sustainment"
+version = "3.0.0"
+requires-python = ">=3.12"
+dependencies = ["PyYAML>=6", "jsonschema>=4.20", "neo4j>=5.28", "stix2>=3.0.1"]
+
+[project.scripts]
+sstpa-ref-acquire = "sstpa_sustainment.acquire:main"
+sstpa-ref-normalize = "sstpa_sustainment.normalize:main"
+sstpa-ref-transform = "sstpa_sustainment.transform:main"
+sstpa-ref-validate = "sstpa_sustainment.validate:main"
+sstpa-ref-package = "sstpa_sustainment.package:main"
+sstpa-ref-pipeline = "sstpa_sustainment.pipeline:main"
+
+[tool.setuptools]
+packages = ["sstpa_sustainment", "schemas"]
+[tool.setuptools.package-data]
+schemas = ["*.json"]

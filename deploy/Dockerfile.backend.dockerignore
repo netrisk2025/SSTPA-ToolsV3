@@ -1,0 +1,6 @@
+**
+!backend/
+!backend/**
+backend/.env*
+!example-data/firesat/firesat-seed.json
+!sustainment/seed/reference-seed.json

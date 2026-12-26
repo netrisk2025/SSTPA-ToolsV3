@@ -1,0 +1,5 @@
+# Local deployment
+
+Set `NEO4J_PASSWORD` and `GRAFANA_PASSWORD` to independent, randomly generated values in a private `.env` in this directory. Use `SSTPA_HOST` to select the local host name. Run `docker compose up --build -d` here. Caddy builds with the Vite assets and terminates TLS using its private CA. See the installer guide for trust setup. Only Caddy publishes ports. Tempo 2.9.3 supports local storage without requiring a Kafka service.
+
+To load a fresh example graph, run `./load-reference-data.sh` and then `./load-firesat.sh`. A packaged reference archive can be passed as the first argument to the reference loader. Keep each checksum alongside its payload. Both scripts use the Compose database by default. The example loader refreshes matching records, so avoid using it on an edited project. Use `./test-loaders.sh` for an isolated two-pass test. It accepts an optional reference archive and removes its own temporary database. Set `NEO4J_IMAGE` to use another local Community tag with Cypher 25.

@@ -1,0 +1,14 @@
+# SSTPA Tools V3 installer
+
+Build on the development host using Python 3.12+, Docker Compose v2+, the sustainment dependencies, and the Node and Rust toolchains for the desktop app. Run `./installer/scripts/build-package.sh` from the checkout. By default this validates the reference seed in disposable Neo4j, builds the desktop package and both application images, then includes all seven images for disconnected installation. Set `TAURI_DIR` to the desktop package directory (default `startup`) or `TAURI_BUNDLE` to a prebuilt package for the target platform. Build Linux containers for the target CPU.
+
+The ZIP, companion SHA-256 and CycloneDX inventory appear under `installer/dist/`. The inventory covers packaged files and image tags. Use `SSTPA_VERSION` to set the release version. For a packaging smoke test use `--skip-tauri --skip-docker --skip-reference-data`. This omits the desktop installer, Docker images and separate reference archive. A package without images requires all image tags to be present on the destination host. Application images contain the curated JSON examples.
+
+## Disconnected installation
+
+1. Verify the ZIP digest against a trusted release manifest. Extract to a private, persistent directory. Docker with Linux containers and Compose must already be installed. Reserve ports 80 and 443.
+2. In that directory run `./install.sh` on Linux/macOS (Bash and OpenSSL) or `.\install.ps1` in PowerShell on Windows 11. The installer verifies the files, loads local images, creates random passwords once in `deploy/.env` and starts the services without pulling images. Preserve this file with the database backup. Restrict access to the installation directory. The optional desktop package in `desktop/` is installed separately using the operating system's installer.
+3. Caddy uses a private local CA. Export the public root with `docker compose --env-file deploy/.env -f deploy/docker-compose.yml cp caddy:/data/caddy/pki/authorities/local/root.crt ./sstpa-root.crt`. Verify its origin and follow local trust-store policy before opening https://localhost. Grafana is at https://localhost/grafana/ with user `admin` and the generated Grafana password.
+4. Complete root registration in the application. For an empty native graph, the Bash loaders in `deploy/` accept the signed-off reference archive or bundled Cypher, followed by FireSat. Run only on a fresh example database. Reapplying the fixtures restores their properties and can overwrite edits.
+
+Run `./uninstall.sh` or `.\uninstall.ps1` to stop and remove service containers and networks. Named volumes, images, credentials, and the extracted directory remain available for recovery. Retain the CA and database credentials for reinstallation. Remove any trusted certificate separately using your organization's process.
