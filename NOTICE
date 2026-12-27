@@ -1,10 +1,13 @@
 SSTPA Tools V3
-Copyright (c) 2025-2026 Nicholas Triska. All rights reserved.
+Copyright (c) 2025-2026 Nicholas Triska.
 
-The SSTPA Tools software and all associated modules, binaries, and source code
-are proprietary intellectual property of Nicholas Triska. Unauthorized
-reproduction, modification, or distribution is strictly prohibited. Licensed
-copies may be used under specific contractual terms provided by the author.
+Licensed under the MIT + No Claude or OpenAI License (MIT-NoClaude-OpenAI-1.0)
+SPDX-License-Identifier: LicenseRef-MIT-NoClaude-OpenAI-1.0
 
-Users retain ownership of data and reports generated during legitimate use of
-the software, except for embedded proprietary schemas and templates.
+See the LICENSE file in the root of this repository for full terms, including
+Section 2 (Excluded Parties and Reservation of Rights), which grants no rights
+to Anthropic, PBC or OpenAI (including their affiliates, personnel, crawlers,
+and training pipelines).
+
+Users retain full ownership of all models, data, and reports generated with
+SSTPA Tools.

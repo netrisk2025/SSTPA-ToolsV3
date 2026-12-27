@@ -1,5 +1,7 @@
 # SSTPA Tools V3
 
+[![License: MIT-NoClaude-OpenAI-1.0](https://img.shields.io/badge/License-MIT--NoClaude--OpenAI--1.0-da1e28.svg)](LICENSE)
+
 Model-Based System Security Engineering (MBSSE) workbench implementing the **Systems Security-Theoretic Process Analysis (SSTPA)** methodology per `SSTPA Tool SRS V7` and `SSTPA Methodology White Paper v17`.
 
 Clean-slate rebuild featuring a Go + Neo4j Community backend, deterministic SysML v2.0 / KerML 1.0 bidirectional interchange (`G2M`/`M2G`), and an Apple-minimalist unified desktop workspace where all 17 Add-on Tools present models directly in authentic **SysML v2.0**, **KerML 1.0**, and **GSN Community Standard v3** notation.
@@ -59,6 +61,8 @@ python3 example-data/validate_firesat.py
 ./installer/scripts/build-package.sh --skip-tauri --skip-docker --skip-reference-data
 ```
 
-## Copyright
+## License
 
-2025–2026 Nicholas Triska. All rights reserved. See [NOTICE](NOTICE).
+Copyright (c) 2025–2026 Nicholas Triska.
+
+Licensed under the **MIT + No Claude or OpenAI License (`MIT-NoClaude-OpenAI-1.0`)** (`SPDX-License-Identifier: LicenseRef-MIT-NoClaude-OpenAI-1.0`). Permissive MIT terms apply to all users and organizations **except Anthropic, PBC and OpenAI** (including their affiliates, personnel, crawlers, and training pipelines), to whom no rights are granted. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
